@@ -1,0 +1,4 @@
+pyaml
+requests>=2.7
+sphinx
+alabaster==0.7.6

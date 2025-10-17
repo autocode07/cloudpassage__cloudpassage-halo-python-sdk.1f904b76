@@ -1,0 +1,12 @@
+*.old
+*.local
+*.pyc
+.eggs/
+.cache
+tests/public
+cloudpassage.egg-info
+.coverage
+docs/build
+htmlcov
+build/
+dist/
