@@ -7,18 +7,6 @@ from .exceptions import CloudPassageValidation
 
 
 def validate_object_id(object_id):
-    """Validate object ID (server_id, policy_id, etc...)
-
-    This function validates Object IDs with the intent of guarding against URL
-        traversal.
-
-    Args:
-        object_id (str or list): Object ID to be validated
-
-    Returns:
-        (bool) True if valid, throws an exception otherwise.
-
-    """
 
     rex = re.compile('^[A-Za-z0-9-]+$')
     if is_it_a_string(object_id):
@@ -36,6 +24,18 @@ def validate_object_id(object_id):
     else:
         msg = "Wrong type for object ID: {}".format(type(object_id))
         raise TypeError(msg)
+    """Validate object ID (server_id, policy_id, etc...)
+
+    This function validates Object IDs with the intent of guarding against URL
+        traversal.
+
+    Args:
+        object_id (str or list): Object ID to be validated
+
+    Returns:
+        (bool) True if valid, throws an exception otherwise.
+
+    """
 
 
 def is_it_a_string(sample):
