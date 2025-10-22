@@ -58,8 +58,10 @@ def validate_api_hostname(api_hostname):
 
 def validate_config_path(config_path):
     """Validate config file path exists"""
-    if os.path.exists(config_path):
-        return True
+    if not os.path.isfile(config_path):
+        msg = "Config file path does not exist: {}".format(config_path)
+        raise CloudPassageValidation(msg)
+    return True
 
 
 def validate_cve_exception_scope_id(scope_id):
